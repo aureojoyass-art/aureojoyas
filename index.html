@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aureo - Joyería Masculina de Élite</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header y Navegación */
+        header {
+            background-color: #0a0a0a;
+            color: #fff;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #d4af37;
+            letter-spacing: 2px;
+        }
+        
+        .logo span {
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        nav ul li a:hover {
+            color: #d4af37;
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.3rem;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #d4af37;
+            color: #000;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #d4af37;
+            color: #000;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background-color: #c19d2a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Sección de productos */
+        .products {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 2px;
+            background-color: #d4af37;
+            margin: 15px auto;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 35px;
+        }
+        
+        .product-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: 500;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #333;
+        }
+        
+        /* Sección de Personalización */
+        .customization {
+            padding: 100px 0;
+            background-color: #fff;
+        }
+        
+        .customization-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .customization-form {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .customization-preview {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            height: 300px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+            font-size: 1rem;
+        }
+        
+        .customization-price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #d4af37;
+            margin: 20px 0;
+        }
+        
+        /* Carrito de compras */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background-color: #fff;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease-in-out;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .cart-modal.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #fff;
+        }
+        
+        .cart-items {
+            padding: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            margin-right: 15px;
+            border-radius: 4px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background-color: #f5f5f5;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        .quantity-input {
+            width: 40px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+            border-radius: 4px;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff4d4d;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        .cart-total {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            text-align: right;
+            font-weight: bold;
+            font-size: 1.3rem;
+            background-color: #f9f9f9;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #c19d2a;
+        }
+        
+        /* Secciones adicionales */
+        .about, .contact {
+            padding: 100px 0;
+            background-color: #fff;
+        }
+        
+        .about-content, .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .about h2, .contact h2 {
+            margin-bottom: 40px;
+        }
+        
+        .about p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 150px;
+            font-family: inherit;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            color: #fff;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-weight: 500;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #d4af37;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            color: #999;
+        }
+        
+        /* Overlay para el carrito */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cart-modal {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .customization-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">AURE<span>O</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Colección</a></li>
+                        <li><a href="#personalizacion">Personalización</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon" id="cart-icon">
+                    🛒 <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>ELEGANCIA ATEMPORAL PARA EL HOMBRE MODERNO</h1>
+            <p>Descubre nuestra exclusiva colección de joyería masculina, donde la artesanía se encuentra con el diseño contemporáneo.</p>
+            <a href="#productos" class="btn">EXPLORAR COLECCIÓN</a>
+        </div>
+    </section>
+
+    <!-- Sección de Productos -->
+    <section class="products" id="productos">
+        <div class="container">
+            <h2 class="section-title">COLECCIÓN EXCLUSIVA</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Los productos se cargarán dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Personalización -->
+    <section class="customization" id="personalizacion">
+        <div class="container">
+            <h2 class="section-title">PERSONALIZA TU JOYA</h2>
+            <div class="customization-content">
+                <div class="customization-form">
+                    <form id="custom-jewelry-form">
+                        <div class="form-group">
+                            <label for="jewelry-type">Tipo de Joya</label>
+                            <select id="jewelry-type">
+                                <option value="anillo">Anillo</option>
+                                <option value="collar">Collar</option>
+                                <option value="pulsera">Pulsera</option>
+                                <option value="gemelos">Gemelos</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="material">Material</label>
+                            <select id="material">
+                                <option value="oro">Oro 18k</option>
+                                <option value="platino">Platino</option>
+                                <option value="plata">Plata Sterling</option>
+                                <option value="titanio">Titanio</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="stone">Piedra (Opcional)</label>
+                            <select id="stone">
+                                <option value="ninguna">Ninguna</option>
+                                <option value="diamante">Diamante</option>
+                                <option value="zafiro">Zafiro Negro</option>
+                                <option value="onix">Ónix</option>
+                                <option value="amatista">Amatista</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="engraving">Grabado Personalizado (Máx. 10 caracteres)</label>
+                            <input type="text" id="engraving" maxlength="10" placeholder="Ej: AUREO">
+                        </div>
+                        
+                        <div class="customization-price">
+                            Precio: $<span id="custom-price">599.000</span> COP
+                        </div>
+                        
+                        <button type="button" class="btn" id="add-custom-to-cart">Añadir al Carrito</button>
+                    </form>
+                </div>
+                
+                <div class="customization-preview">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Vista previa de joya personalizada" class="preview-image" id="preview-image">
+                    <p id="preview-description">Anillo de Oro 18k sin piedra</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Nosotros -->
+    <section class="about" id="nosotros">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">SOBRE AUREO</h2>
+                <p>En AUREO, nos especializamos en crear piezas únicas que combinan tradición y modernidad. Cada joya es cuidadosamente diseñada y fabricada con los más altos estándares de calidad, utilizando materiales premium como oro, plata y piedras preciosas.</p>
+                <p>Nuestra misión es ofrecer accesorios que reflejen la personalidad y el estilo de cada hombre, brindando elegancia y distinción en cada detalle. Con más de 20 años de experiencia en el sector, hemos perfeccionado el arte de la joyería masculina.</p>
+                <p>Además de nuestra colección exclusiva, ofrecemos un servicio de personalización que permite a nuestros clientes crear piezas únicas que cuentan su propia historia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title">CONTÁCTANOS</h2>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">ENVIAR MENSAJE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AUREO</h3>
+                    <p>Tu destino para joyería masculina de alta calidad y diseño exclusivo.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Colección</a></li>
+                        <li><a href="#personalizacion">Personalización</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li>📞 +57 3107114017</li>
+                        <li>✉️ aureojoyas@gmail.com</li>
+                        <li>📍 Carrera 10 # 25-35, yumbo</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 AUREO Joyería Masculina. Todos los derechos reservados. Desarrollado por Camilo Andres Restrepo</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Carrito de Compras -->
+    <div class="overlay" id="overlay"></div>
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>TU CARRITO</h3>
+            <button class="close-cart" id="close-cart">×</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Los elementos del carrito se cargarán dinámicamente -->
+        </div>
+        <div class="cart-total">
+            Total: $<span id="cart-total">0</span> COP
+        </div>
+        <button class="checkout-btn" id="checkout-btn">FINALIZAR COMPRA</button>
+    </div>
+
+    <script>
+        // Datos de productos (precios en COP)
+        const products = [
+            {
+                id: 1,
+                name: "Anillo de Oro Macizo",
+                price: 899000,
+                image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Anillo de oro de 18k con diseño minimalista"
+            },
+            {
+                id: 2,
+                name: "Collar de Plata con Detalles",
+                price: 479000,
+                image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Collar de plata esterlina con colgante geométrico"
+            },
+            {
+                id: 3,
+                name: "Pulsera de Cuero y Acero",
+                price: 269000,
+                image: "https://images.unsplash.com/photo-1589674781759-7e33f31c4b6c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Pulsera de cuero genuino con detalles en acero inoxidable"
+            },
+            {
+                id: 4,
+                name: "Reloj de Lujo Clásico",
+                price: 1499000,
+                image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Reloj analógico con correa de cuero y esfera elegante"
+            },
+            {
+                id: 5,
+                name: "Aretes de Titanio Modernos",
+                price: 239000,
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Aretes de titanio con diseño contemporáneo"
+            },
+            {
+                id: 6,
+                name: "Gemelos de Manga Francesa",
+                price: 389000,
+                image: "https://images.unsplash.com/photo-1589674781759-7e33f31c4b6c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Gemelos elegantes para ocasiones formales"
+            }
+        ];
+
+        // Estado del carrito
+        let cart = [];
+
+        // Elementos del DOM
+        const productsGrid = document.getElementById('products-grid');
+        const cartIcon = document.getElementById('cart-icon');
+        const cartCount = document.getElementById('cart-count');
+        const cartModal = document.getElementById('cart-modal');
+        const closeCart = document.getElementById('close-cart');
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const overlay = document.getElementById('overlay');
+        
+        // Elementos de personalización
+        const jewelryType = document.getElementById('jewelry-type');
+        const material = document.getElementById('material');
+        const stone = document.getElementById('stone');
+        const engraving = document.getElementById('engraving');
+        const customPrice = document.getElementById('custom-price');
+        const previewImage = document.getElementById('preview-image');
+        const previewDescription = document.getElementById('preview-description');
+        const addCustomToCart = document.getElementById('add-custom-to-cart');
+
+        // Precios base para personalización (en COP)
+        const basePrices = {
+            anillo: 599000,
+            collar: 479000,
+            pulsera: 389000,
+            gemelos: 539000
+        };
+
+        const materialPrices = {
+            oro: 1.5,
+            platino: 2.0,
+            plata: 1.0,
+            titanio: 1.2
+        };
+
+        const stonePrices = {
+            ninguna: 0,
+            diamante: 450000,
+            zafiro: 240000,
+            onix: 120000,
+            amatista: 90000
+        };
+
+        // Imágenes para vista previa
+        const previewImages = {
+            anillo: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            collar: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            pulsera: "https://images.unsplash.com/photo-1589674781759-7e33f31c4b6c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            gemelos: "https://images.unsplash.com/photo-1589674781759-7e33f31c4b6c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+        };
+
+        // Cargar productos en la página
+        function loadProducts() {
+            productsGrid.innerHTML = '';
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <p class="product-price">$${product.price.toLocaleString('es-CO')} COP</p>
+                        <button class="add-to-cart" data-id="${product.id}">Añadir al Carrito</button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+
+            // Agregar event listeners a los botones de añadir al carrito
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Actualizar precio de personalización
+        function updateCustomPrice() {
+            const type = jewelryType.value;
+            const materialValue = material.value;
+            const stoneValue = stone.value;
+            
+            let price = basePrices[type] * materialPrices[materialValue] + stonePrices[stoneValue];
+            
+            customPrice.textContent = price.toLocaleString('es-CO');
+            
+            // Actualizar vista previa
+            previewImage.src = previewImages[type];
+            
+            let description = `${type.charAt(0).toUpperCase() + type.slice(1)} de `;
+            
+            // Traducir materiales
+            const materialNames = {
+                oro: "Oro 18k",
+                platino: "Platino",
+                plata: "Plata Sterling",
+                titanio: "Titanio"
+            };
+            
+            description += materialNames[materialValue];
+            
+            if (stoneValue !== "ninguna") {
+                // Traducir piedras
+                const stoneNames = {
+                    diamante: "Diamante",
+                    zafiro: "Zafiro Negro",
+                    onix: "Ónix",
+                    amatista: "Amatista"
+                };
+                
+                description += ` con ${stoneNames[stoneValue]}`;
+            }
+            
+            if (engraving.value) {
+                description += ` y grabado "${engraving.value}"`;
+            }
+            
+            previewDescription.textContent = description;
+        }
+
+        // Añadir producto al carrito
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+
+            updateCart();
+            showNotification(`${product.name} añadido al carrito`);
+        }
+
+        // Añadir joya personalizada al carrito
+        function addCustomToCartHandler() {
+            const type = jewelryType.value;
+            const materialValue = material.value;
+            const stoneValue = stone.value;
+            const engravingValue = engraving.value;
+            
+            const price = parseFloat(customPrice.textContent.replace(/\./g, ''));
+            
+            let name = `Joya Personalizada: ${type.charAt(0).toUpperCase() + type.slice(1)}`;
+            
+            if (engravingValue) {
+                name += ` con grabado "${engravingValue}"`;
+            }
+            
+            const customItem = {
+                id: Date.now(), // ID único basado en timestamp
+                name: name,
+                price: price,
+                image: previewImage.src,
+                quantity: 1,
+                custom: true,
+                details: {
+                    type: type,
+                    material: materialValue,
+                    stone: stoneValue,
+                    engraving: engravingValue
+                }
+            };
+            
+            cart.push(customItem);
+            updateCart();
+            showNotification("Joya personalizada añadida al carrito");
+            
+            // Resetear formulario
+            jewelryType.value = "anillo";
+            material.value = "oro";
+            stone.value = "ninguna";
+            engraving.value = "";
+            updateCustomPrice();
+        }
+
+        // Actualizar carrito
+        function updateCart() {
+            cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h4 class="cart-item-title">${item.name}</h4>
+                        <p class="cart-item-price">$${item.price.toLocaleString('es-CO')} COP</p>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                            <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-id="${item.id}">
+                            <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                            <button class="remove-item" data-id="${item.id}">Eliminar</button>
+                        </div>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+
+            cartTotal.textContent = total.toLocaleString('es-CO');
+
+            // Agregar event listeners a los controles de cantidad
+            document.querySelectorAll('.quantity-btn.minus').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    updateQuantity(productId, -1);
+                });
+            });
+
+            document.querySelectorAll('.quantity-btn.plus').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    updateQuantity(productId, 1);
+                });
+            });
+
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    const newQuantity = parseInt(e.target.value);
+                    setQuantity(productId, newQuantity);
+                });
+            });
+
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    removeFromCart(productId);
+                });
+            });
+        }
+
+        // Actualizar cantidad de un producto en el carrito
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity < 1) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        // Establecer cantidad específica para un producto
+        function setQuantity(productId, quantity) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                if (quantity < 1) {
+                    removeFromCart(productId);
+                } else {
+                    item.quantity = quantity;
+                    updateCart();
+                }
+            }
+        }
+
+        // Eliminar producto del carrito
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Mostrar notificación
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background-color: #1a1a1a;
+                color: #fff;
+                padding: 15px 20px;
+                border-radius: 4px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                z-index: 1001;
+                transition: transform 0.3s, opacity 0.3s;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.transform = 'translateY(100%)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Abrir carrito
+        function openCart() {
+            cartModal.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Cerrar carrito
+        function closeCartModal() {
+            cartModal.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Finalizar compra
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('Tu carrito está vacío');
+                return;
+            }
+
+            showNotification('¡Gracias por tu compra! Serás redirigido al proceso de pago.');
+            // En una implementación real, aquí se redirigiría al proceso de pago
+            setTimeout(() => {
+                cart = [];
+                updateCart();
+                closeCartModal();
+            }, 2000);
+        }
+
+        // Event Listeners
+        cartIcon.addEventListener('click', openCart);
+        closeCart.addEventListener('click', closeCartModal);
+        overlay.addEventListener('click', closeCartModal);
+        checkoutBtn.addEventListener('click', checkout);
+        
+        // Event listeners para personalización
+        jewelryType.addEventListener('change', updateCustomPrice);
+        material.addEventListener('change', updateCustomPrice);
+        stone.addEventListener('change', updateCustomPrice);
+        engraving.addEventListener('input', updateCustomPrice);
+        addCustomToCart.addEventListener('click', addCustomToCartHandler);
+
+        // Smooth scroll para enlaces de navegación
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Enviar formulario de contacto
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('¡Mensaje enviado! Te contactaremos pronto.');
+            this.reset();
+        });
+
+        // Inicializar la página
+        loadProducts();
+        updateCart();
+        updateCustomPrice();
+    </script>
+</body>
+</html>
